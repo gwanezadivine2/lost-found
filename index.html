@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Community Recovery Platform</p>
+        <h1>Reconnect people with the things they have lost.</h1>
+        <p class="hero__text">
+          Lost & Found helps people log in, report missing items, post found items,
+          and quickly connect with the right person.
+        </p>
+        <div class="hero__stats">
+          <div>
+            <strong id="stat-posts">0</strong>
+            <span>active posts</span>
+          </div>
+          <div>
+            <strong id="stat-lost">0</strong>
+            <span>lost items</span>
+          </div>
+          <div>
+            <strong id="stat-found">0</strong>
+            <span>found items</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__panel">
+        <section class="card auth-card" id="login-panel">
+          <div class="card__header">
+            <p class="section-label">Welcome back</p>
+            <h2>Login to continue</h2>
+            <p>Access your reports, post a missing item, and contact the community.</p>
+          </div>
+
+          <form id="login-form" class="form">
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" id="name" placeholder="Enter your name" required>
+            </label>
+            <label class="field">
+              <span>Email address</span>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" id="password" placeholder="Enter your password" minlength="6" required>
+            </label>
+            <button type="submit" class="button button--primary">Login</button>
+            <p class="form-message" id="login-message" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </header>
+
+    <main class="dashboard hidden" id="app-dashboard">
+      <section class="welcome-bar card">
+        <div>
+          <p class="section-label">Dashboard</p>
+          <h2 id="welcome-title">Welcome</h2>
+          <p>Report lost items, share found items, and help the right owner reconnect.</p>
+        </div>
+        <button type="button" class="button button--ghost" id="logout-button">Logout</button>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card form-card">
+          <div class="card__header">
+            <p class="section-label">Create a post</p>
+            <h3>Share item details</h3>
+          </div>
+
+          <form id="item-form" class="form">
+            <label class="field">
+              <span>Post type</span>
+              <select id="item-type" required>
+                <option value="lost">Lost item</option>
+                <option value="found">Found item</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Item name</span>
+              <input type="text" id="item-name" placeholder="Black backpack" required>
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <input type="text" id="item-category" placeholder="Bag, phone, keys..." required>
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input type="text" id="item-location" placeholder="Kigali bus station" required>
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="item-date" required>
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="item-description" rows="4" placeholder="Describe the item and any identifying details." required></textarea>
+            </label>
+            <label class="field">
+              <span>Contact phone or email</span>
+              <input type="text" id="item-contact" placeholder="+250..." required>
+            </label>
+            <button type="submit" class="button button--primary">Post item</button>
+            <p class="form-message" id="item-message" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <section class="feed-panel">
+          <div class="card search-card">
+            <div class="card__header">
+              <p class="section-label">Browse reports</p>
+              <h3>Find matching items</h3>
+            </div>
+
+            <div class="toolbar">
+              <label class="field field--compact">
+                <span>Search</span>
+                <input type="search" id="search-input" placeholder="Search by item, place, category">
+              </label>
+              <label class="field field--compact">
+                <span>Filter</span>
+                <select id="filter-type">
+                  <option value="all">All posts</option>
+                  <option value="lost">Lost items</option>
+                  <option value="found">Found items</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="items-grid" id="items-grid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <template id="item-template">
+    <article class="item-card">
+      <div class="item-card__top">
+        <span class="badge"></span>
+        <span class="item-date"></span>
+      </div>
+      <h4 class="item-title"></h4>
+      <p class="item-meta"></p>
+      <p class="item-description"></p>
+      <div class="item-card__footer">
+        <span class="contact-label"></span>
+        <button type="button" class="button button--small contact-button">Contact</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
